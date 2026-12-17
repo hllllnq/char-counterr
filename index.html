@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Счётчик символов</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:640px;margin:50px auto;padding:0 16px;color:#222}
+  h1{font-size:26px}
+  textarea{width:100%;height:180px;padding:14px;font-size:16px;
+           border:2px solid #cbd5e1;border-radius:10px;resize:vertical;
+           box-sizing:border-box;font-family:inherit}
+  .stats{display:flex;gap:16px;margin-top:16px}
+  .stat{flex:1;background:#f1f5f9;border-radius:10px;padding:14px;text-align:center}
+  .num{font-size:26px;font-weight:700;color:#2563eb}
+  .lbl{font-size:13px;color:#64748b}
+</style>
+</head>
+<body>
+<h1>✍️ Счётчик символов и слов</h1>
+<textarea id="txt" placeholder="Начните печатать..." autofocus></textarea>
+<div class="stats">
+  <div class="stat"><div class="num" id="c">0</div><div class="lbl">символов</div></div>
+  <div class="stat"><div class="num" id="w">0</div><div class="lbl">слов</div></div>
+  <div class="stat"><div class="num" id="l">0</div><div class="lbl">строк</div></div>
+</div>
+<script>
+const t = document.getElementById('txt');
+function upd(){
+  const v = t.value;
+  document.getElementById('c').textContent = v.length;
+  document.getElementById('w').textContent = v.trim() ? v.trim().split(/\s+/).length : 0;
+  document.getElementById('l').textContent = v ? v.split('\n').length : 0;
+}
+t.addEventListener('input', upd);
+</script>
+</body>
+</html>
